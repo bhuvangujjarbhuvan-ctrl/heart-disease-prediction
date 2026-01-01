@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html >
+
+<head>
+
+<style>
+
+body {
+  background-image: url({{ url_for('static', filename='templates/heart4.JPG') }})
+
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: center;
+  background-size: cover;
+}
+
+label:after {
+  content: ": ";
+ 
+}
+
+
+
+label {
+  
+  color: white;
+  font-weight: bold;
+  display: inline-block;
+  width: 500px;
+  text-align:center;
+  font-size: 150%
+}
+ 
+
+form button[type='submit']  {
+    display: inline-block;
+    width: 100px;
+
+
+ 
+}
+
+
+
+
+
+
+</style> 
+
+</head>
+
+<body background="{{ url_for('static', filename='heart4.JPG') }}">
+ <div class="login"  align="center" >
+	<b><font  style="color:white" "font-family:verdana" size="5"><h1 >Heart Disease Prediction</h1></font></b><br>
+
+<br>
+
+    <form action="{{ url_for('predict')}}"method="post">
+        <label for="Age">Age</label>
+        <input type="text" name="Age" id="Age" placeholder="" required="required"/><br><br><br>
+	<label for="Sex">Sex</label>
+	<input type="text" name="Sex" id="Sex" placeholder="" required="required"/><br><br><br>
+	<label for="Chest Pain Type">Chest Pain Type</label>
+    	<input type="text" name="Chest Pain Type" id="Chest Pain Type" placeholder="" required="required"/><br><br><br>
+        <label for="Resting Blood Pressure">Resting Blood Pressure</label>
+    	<input type="text" name="Resting Blood Pressure" id="Resting Blood Pressure" placeholder="" required="required"/><br><br><br>
+        <label for="Serum Cholestoral in mg/dl">Serum Cholestoral in mg/dl</label>
+    	<input type="text" name="Serum Cholestoral in mg/dl" id="Serum Cholestoral in mg/dl" placeholder="" required="required"/><br><br><br>
+        <label for="Fasting Blood Sugar greater than 120 mg/dl">Fasting Blood Sugar greater than 120 mg/dl</label>
+    	<input type="text" name="Fasting Blood Sugar greater than 120 mg/dl" id="Fasting Blood Sugar greater than 120 mg/dl" placeholder="" required="required"/><br><br><br>
+        <label for="Resting Electrocardiographic Results">Resting Electrocardiographic Results</label>
+    	<input type="text" name="Resting Electrocardiographic Results" id="Resting Electrocardiographic Results" placeholder="" required="required"/><br><br><br>
+        <label for="Maximum Heart Rate Achieved">Maximum Heart Rate Achieved</label>
+    	<input type="text" name="Maximum Heart Rate Achieved" id="Maximum Heart Rate Achieved" placeholder="" required="required"/><br><br><br>
+        <label for="Exercise Induced Angina">Exercise Induced Angina</label>
+    	<input type="text" name="Exercise Induced Angina" id="Exercise Induced Angina" placeholder="" required="required"/><br><br><br>
+        <label for="Oldpeak = ST depression induced by exercise relative to rest">Oldpeak = ST depression induced by exercise relative to rest</label>
+    	<input type="text" name="oldpeak = ST depression induced by exercise relative to rest" id="oldpeak = ST depression induced by exercise relative to rest" placeholder="" required="required"/><br><br><br>
+	<label for="The slope of the peak exercise ST segment">The slope of the peak exercise ST segment</label>
+    	<input type="text" name="the slope of the peak exercise ST segment" id="the slope of the peak exercise ST segment" placeholder="" required="required"/><br><br><br>
+	<label for="Number of major vessels (0-3) colored by flourosopy">Number of major vessels (0-3) colored by flourosopy</label>
+    	<input type="text" name="number of major vessels (0-3) colored by flourosopy" id="number of major vessels (0-3) colored by flourosopy" placeholder="" required="required"/><br><br><br>
+	<label for="Thal: 3 = Normal; 6 = Fixed Defect; 7 = Reversable Defect">Thal: 3 = Normal; 6 = Fixed Defect; 7 = Reversable Defect</label>
+    	<input type="text" name="thal: 3 = normal; 6 = fixed defect; 7 = reversable defect" id="thal: 3 = normal; 6 = fixed defect; 7 = reversable defect" placeholder="" required="required"/><br><br><br><br>
+	<br>	 	 	 	 
+      <center> <button type="submit"  class="btn btn-primary btn-block btn-large">Predict</button></center>
+       
+    </form>
+
+   <br>
+   <br>
+     <b><font  style="color:white" "font-family:verdana" size="6">{{ prediction_text}}</font></b>
+   <br>
+     <b><font  style="color:white" "font-family:verdana" size="6">{{ prediction_text1}}</font></b>	
+ </div>
+
+
+</body>
+</html>
